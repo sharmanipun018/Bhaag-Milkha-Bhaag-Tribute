@@ -24,20 +24,12 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuToggle }) => {
       <div className="max-w-full px-8 py-6">
         <div className="flex items-center justify-between">
           {/* Movie Title - Top Left */}
-          <Link to="/" className="text-2xl md:text-3xl font-bold text-red-500 hover:text-red-400 transition-colors tracking-wider">
+          <Link to="/" className="text-2xl md:text-3xl font-bold text-red-500 hover:text-red-400 transition-colors tracking-wider italic">
             BHAAG MILKHA BHAAG
           </Link>
 
           {/* Controls - Top Right */}
           <div className="flex items-center space-x-6">
-              <button
-                onClick={toggleMute}
-                className="text-white hover:text-red-400 transition-colors text-xl font-medium tracking-wide"
-                aria-label="Toggle music"
-              >
-                {muted ? 'UNMUTE' : 'MUTE'}
-              </button>
-            
               <button
                 onClick={onMenuToggle}
                 className="text-white hover:text-red-400 transition-colors text-xl font-medium tracking-wide"
@@ -45,6 +37,14 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuToggle }) => {
             >
               MENU
             </button>
+            
+              <button
+                onClick={toggleMute}
+                className="text-white hover:text-red-400 transition-colors text-xl font-medium tracking-wide"
+                aria-label="Toggle music"
+              >
+                {muted ? 'UNMUTE' : 'MUTE'}
+              </button>
           </div>
         </div>
       </div>

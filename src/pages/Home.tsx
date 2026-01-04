@@ -7,6 +7,8 @@ const Home: React.FC = () => {
   const [showFlying, setShowFlying] = useState(false);
   const [showSikh, setShowSikh] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
+  const [showScrollUpIndicator, setShowScrollUpIndicator] = useState(false);
   // Custom gallery images
   const galleryImages = [
     '/assets/photo1.jpg',
@@ -19,11 +21,18 @@ const Home: React.FC = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-  setShowThe(scrollY > 200);
-  setShowFlying(scrollY > 200);
-  setShowSikh(scrollY > 200);
-      setShowGallery(scrollY > 700); // Show gallery after heading is revealed
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      
+      setShowThe(scrollY > 200);
+      setShowFlying(scrollY > 200);
+      setShowSikh(scrollY > 200);
+      setShowGallery(scrollY > 700);
+      setShowScrollIndicator(scrollY === 0);
+      
+      // Show scroll up indicator when near the bottom
+      setShowScrollUpIndicator(scrollY > maxScroll - 100);
     };
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -35,7 +44,7 @@ const Home: React.FC = () => {
   }, [setAudioSrc]);
 
   return (
-  <div className="relative min-h-[190vh] bg-black overflow-x-hidden">
+  <div className="relative min-h-[190vh] bg-black overflow-x-hidden" style={{ overflowY: showScrollUpIndicator ? 'hidden' : 'auto' }}>
       {/* Fixed Poster */}
       <div
         className="fixed top-0 left-0 w-full h-full bg-cover bg-center z-0"
@@ -49,6 +58,54 @@ const Home: React.FC = () => {
       <div className="fixed inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60 z-10" />
 
       {/* ...audio is now handled globally... */}
+
+      {/* Scroll Down Indicator - Fixed position */}
+      {showScrollIndicator && (
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="fixed bottom-10 left-1/2 transform -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
+        >
+          <span className="text-white text-sm font-light tracking-widest mb-3">SCROLL</span>
+          <svg
+            className="w-6 h-6 text-red-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
+          </svg>
+        </motion.div>
+      )}
+
+      {/* Scroll Up Indicator - Fixed position */}
+      {showScrollUpIndicator && (
+        <motion.div
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="fixed bottom-10 left-1/2 transform -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
+        >
+          <svg
+            className="w-6 h-6 text-red-500 mb-3"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M5 10l7-7m0 0l7 7m-7-7v18"
+            />
+          </svg>
+          <span className="text-white text-sm font-light tracking-widest">SCROLL UP</span>
+        </motion.div>
+      )}
 
       {/* Content that scrolls over the poster */}
       <div className="relative z-20">
@@ -123,9 +180,6 @@ const Home: React.FC = () => {
                     alt={`Gallery ${idx + 1}`}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8 text-center">
-                    <span className="text-white text-3xl font-bold tracking-wider">PHOTO {idx + 1}</span>
-                  </div>
                 </div>
               </section>
             ))}
